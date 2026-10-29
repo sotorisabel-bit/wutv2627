@@ -1,0 +1,13 @@
+body{
+    background-color:rgb(22, 33, 97) ;color:#ddd
+}
+a {
+    color: aliceblue;
+}
+
+footer{
+    background-color: bisque;color: black;position: relative;height: 100px;display: flex;flex-direction: column;
+}
+.footer-info{
+
+}
