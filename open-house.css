@@ -6,7 +6,7 @@ a {
 }
 
 footer{
-    background-color: bisque;color: black;padding-top: 50px;
+    background-color: bisque;color: black;padding-top: 50px;width: 33.3%;
 }
 .content{
     height: 200px;width: 1140px;justify-content: center;
