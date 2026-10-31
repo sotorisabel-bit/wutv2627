@@ -6,8 +6,14 @@ a {
 }
 
 footer{
-    background-color: bisque;color: black;position: relative;height: 100px;display: flex;flex-direction: column;
+    background-color: bisque;color: black;padding-top: 50px;
+}
+.content{
+    height: 200px;width: 1140px;justify-content: center;
+}
+.footer-title{
+    font-size: 20px; margin-left: 300px;
 }
 .footer-info{
-
+    width: 390px;margin: auto;margin-left: 300px;
 }
