@@ -1,11 +1,14 @@
 body {
-    background-color: rgb(123, 111, 111);color: aliceblue;
-    font-family: Times, 'Times New Roman', serif; line-height: 1,6;
+    background-color: rgb(123, 111, 111);
+    color: aliceblue;
+    font-family: Times, 'Times New Roman', serif;
+    line-height: 1,6;
     
 }
 
 .warning {
-    background-color: rgb(179, 16, 16);font-size: bold;
+    background-color: rgb(179, 16, 16);
+    font-size: bold;
 }
 
 .sans-serif {
