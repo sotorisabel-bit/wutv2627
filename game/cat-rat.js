@@ -55,7 +55,8 @@ function draw() {
       
        fill('orange')
     circle(catX,catY,catSize);
-      
+    
+    )
       if (catched){
       fill(220,0,0,210);
       circle(mouseX,mouseY,mouseSize*3);
