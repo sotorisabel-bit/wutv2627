@@ -52,11 +52,19 @@ function draw() {
         catched=false;
       }
     
-      
-       fill('orange')
+        fill('orange')
+    triangle(catX-catSize/2,catY-catSize/4,catX,catY-catSize/3,catX-catSize/4,catY-3*catSize/4);
+   triangle(catX+catSize/2,catY-catSize/4,catX,catY-catSize/3,catX+catSize/4,catY-3*catSize/4);
+  fill('pink')
+   triangle(catX-catSize/2.2,catY-catSize/4,catX,catY-catSize/3,catX-catSize/4,70);
+   triangle(catX+catSize/2.2,catY-catSize/4,catX,catY-catSize/3,catX+catSize/4,70);
+  fill('orange')
     circle(catX,catY,catSize);
-    
-    )
+  fill('black')
+    circle(catX-catSize/7,catY-catSize/7,6)  
+  circle(catX+catSize/7,catY-catSize/7,6)  
+   triangle(catX,catY,catX+3,catY+catSize/6,catX-+catSize/9,catY+10);
+      
       if (catched){
       fill(220,0,0,210);
       circle(mouseX,mouseY,mouseSize*3);
