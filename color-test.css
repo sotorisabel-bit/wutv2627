@@ -1,0 +1,44 @@
+body{
+    background-color: aliceblue;
+    margin: 0;
+    margin: 0px;
+    padding: 30px;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+
+.box{
+    background-color: #dedcff;
+    width: 600px;
+    padding: 15px;
+    margin: auto;
+    border: 3px solid;
+    border-radius: 3px
+}
+
+h1{
+    text-shadow: 5px 5px 2px #948f96;
+    margin: auto;
+    padding: 10;
+    width: 500px;
+
+}
+h2{
+    color: #2f27ce;
+    text-shadow: 5px 5px 2px #948f96;
+}
+
+h3{
+    color: #2f27ce;
+    text-shadow: 5px 5px 2px #948f96;
+}
+
+h4{
+    color: #2f27ce;
+    text-shadow: 5px 5px 2px #948f96;
+}
+button{
+    background-color: #2f27ce;color: #040304;
+    border-radius: 20px;
+    font-size: 20px;
+}
