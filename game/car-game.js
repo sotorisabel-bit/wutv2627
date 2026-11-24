@@ -4,10 +4,14 @@ let carWidth = 35;
 let carHeight = 60;
 let carSpeed = 5;
 
+let rivalSpeed= 5;
+let rivalCarX;
+let rivalCarY=-100;
 
 
 function setup() {
     createCanvas(400, 500);
+    rivalCarX=random(40,320);
   }
   
   function draw() {
@@ -25,8 +29,7 @@ rect(width / 2 - 3, 0, 6, height)
 fill('red')
 rect(carX, carY, carWidth, carHeight, 5)
 fill('blue')
-rect(100, 40,carWidth,carHeight,5)
-rect(300, 40,carWidth,carHeight,5)
+rect(rivalCarX, rivalCarY,carWidth,carHeight,5)
 
 
 if (keyIsDown(LEFT_ARROW)) {
@@ -37,7 +40,14 @@ if (keyIsDown(RIGHT_ARROW)) {
   }
   carX = constrain(carX, 40, width - 40 - carWidth);
 
+//Flytta rivalbilen
+rivalCarY= rivalCarY+ rivalSpeed;
 
+if (rivalCarY>height){
+  rivalCarY= 0
+  rivalCarX=random(40,320);
+
+}
 
 
 
