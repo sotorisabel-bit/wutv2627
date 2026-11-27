@@ -12,21 +12,21 @@ let gameState= "START";
 
 
 function setup() {
-  createCanvas(400, 500);
-  rivalCarX=random(40,320);
+createCanvas(400, 500);
+rivalCarX=random(40,320);
 }
   
 function draw() {
-  background(50);
+background(50);
 
-  if (gameState=="START"){
-    fill('blue')
-    textSize(30)
-    textAlign(CENTER)
-    text("BIL SPELET",width/2,height/2);
-    textSize(15)
-    text("Tryck SPACE för att starta",width/2,height*2/3)
-  } else
+if (gameState=="START"){
+fill('blue')
+textSize(30)
+textAlign(CENTER)
+text("BIL SPELET",width/2,height/2);
+textSize(15)
+text("Tryck SPACE för att starta",width/2,height*2/3)
+} else
 
 if (gameState=="PLAY"){
 noStroke();
@@ -44,8 +44,8 @@ rect(rivalCarX, rivalCarY,carWidth,carHeight,5)
 
 
 if (keyIsDown(LEFT_ARROW)) {
-    carX = carX - carSpeed;
-  }
+   carX = carX - carSpeed;
+}
 if (keyIsDown(RIGHT_ARROW)) {
     carX = carX + carSpeed;
 
