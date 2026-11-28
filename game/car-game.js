@@ -4,7 +4,7 @@ let carWidth = 35;
 let carHeight = 60;
 let carSpeed = 7;
 
-let rivalSpeed= 6;
+let rivalSpeed= 20;
 let rivalCarX;
 let rivalX;
 let rivalCarY=-100;

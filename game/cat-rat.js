@@ -1,7 +1,7 @@
 let catX=100;
 let catY=100;
 let catSize=50;
-let catSpeed=4;
+let catSpeed=15;
 
 let mouseSize=30;
 let catched=false;
@@ -56,8 +56,8 @@ function draw() {
     triangle(catX-catSize/2,catY-catSize/4,catX,catY-catSize/3,catX-catSize/4,catY-3*catSize/4);
    triangle(catX+catSize/2,catY-catSize/4,catX,catY-catSize/3,catX+catSize/4,catY-3*catSize/4);
   fill('pink')
-   triangle(catX-catSize/2.2,catY-catSize/4,catX,catY-catSize/3,catX-catSize/4,70);
-   triangle(catX+catSize/2.2,catY-catSize/4,catX,catY-catSize/3,catX+catSize/4,70);
+   triangle(catX-catSize/2.2,catY-catSize/4,catX,catY-catSize/3,catX-catSize/4,catY-30);
+   triangle(catX+catSize/2.2,catY-catSize/4,catX,catY-catSize/3,catX+catSize/4,catY-30);
   fill('orange')
     circle(catX,catY,catSize);
   fill('black')
@@ -71,6 +71,7 @@ function draw() {
     }
       fill('grey');
     circle(mouseX,mouseY,mouseSize);
+   
 
     
   } else if (gameState=="GAMEOVER"){
