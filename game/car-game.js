@@ -29,10 +29,10 @@ function draw() {
 
   if (gameState=="START"){
   fill('blue')
-  textSize(30)
+  textSize(50)
   textAlign(CENTER)
   text("BIL SPELET",width/2,height/2);
-  textSize(15)
+  textSize(20)
   text("Tryck SPACE för att starta",width/2,height*2/3)
   } else
 
