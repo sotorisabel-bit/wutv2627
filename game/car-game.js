@@ -6,14 +6,17 @@ let carSpeed = 7;
 
 let rivalSpeed= 6;
 let rivalCarX;
+let rivalX;
 let rivalCarY=-100;
+let rivalY=-300;
 
 let gameState= "START";
 
 
 function setup() {
   createCanvas(400, 500);
-  rivalCarX=random(40,320);
+  rivalCarX=random(40,200);
+  rivalX=random(240,320);
 }
   
 function draw() {
@@ -38,10 +41,17 @@ function draw() {
 
   if (gameState=="PLAY"){
 
-    fill('red')
-    rect(carX, carY, carWidth, carHeight, 5)
-    fill('blue')
-    rect(rivalCarX, rivalCarY,carWidth,carHeight,5)
+    fill('blue');
+    rect(carX, carY, carWidth, carHeight, 5);
+    fill('lightblue');
+    rect(carX + 4, carY + 12, carWidth -8, 12, 3);
+    fill('red');
+    rect(rivalCarX, rivalCarY,carWidth,carHeight,5);
+    rect(rivalX, rivalY,carWidth,carHeight,5);
+    fill('lightblue')
+    rect(rivalX + 4, rivalY + 36, carWidth - 8, 12, 3);
+    rect(rivalCarX + 4, rivalCarY+ 36, carWidth - 8, 12, 3);
+
 
 
     if (keyIsDown(LEFT_ARROW)) {
@@ -55,18 +65,28 @@ function draw() {
 
     //Flytta rivalbilen
     rivalCarY= rivalCarY+ rivalSpeed;
+    rivalY= rivalY + rivalSpeed;
 
     if (rivalCarY>height){
       rivalCarY= -100
-      rivalCarX=random(40,320);
+      rivalCarX=random(40,200);
 
     }
+    if (rivalY>height){
+      rivalY= -300;
+      rivalX= random(240,320)
+    }
 
-    if(carX + carWidth > rivalCarX
+    if((carX + carWidth > rivalCarX
     && carY + carHeight > rivalCarY
     && carX < rivalCarX + carWidth 
-    && carY < rivalCarY + carHeight
-    ){
+    && carY < rivalCarY + carHeight)
+    ||
+    (carX + carWidth > rivalX
+    && carY + carHeight > rivalY
+    && carX < rivalX + carWidth
+    && carY < rivalY + carHeight
+    )){
       /*fill('yellow');
       text("KROCK!",width/2,height/2);*/
       gameState="GAMEOVER";
@@ -79,8 +99,10 @@ function draw() {
     fill(255,0,0);
     textSize(40);
     text("Game Over!",width/2,height/2);
-    rivalCarY= -100
-    rivalCarX=random(40,320);
+    rivalCarY= -100;
+    rivalY=-300;
+    rivalCarX=random(40,200);
+    rivalX=random(240,320);
   }
 
 }
