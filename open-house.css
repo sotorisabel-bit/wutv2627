@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 body{
     background-color:rgb(22, 33, 97) ;color:#ddd
 }  
@@ -26,4 +27,24 @@ footer{
     width: 390px;
     margin: auto;
     margin-left: 300px;
+=======
+body{
+    background-color:rgb(22, 33, 97) ;color:#ddd
+}
+a {
+    color: aliceblue;
+}
+
+footer{
+    background-color: bisque;color: black;padding-top: 50px;
+}
+.content{
+    height: 200px;width: 1140px;justify-content: center;
+}
+.footer-title{
+    font-size: 20px; margin-left: 300px;
+}
+.footer-info{
+    width: 390px;margin: auto;margin-left: 300px;
+>>>>>>> a92fb06fae64364c0438067ab5725d2c4835da77
 }
