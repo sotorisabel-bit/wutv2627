@@ -4,11 +4,19 @@ let carWidth = 35;
 let carHeight = 60;
 let carSpeed = 7;
 
-let rivalSpeed= 20;
+let rivalSpeed= 10;
 let rivalCarX;
 let rivalX;
 let rivalCarY=-100;
 let rivalY=-300;
+
+
+let score= 0;
+let rivalCarPassed= false;
+let rivalPassed= false;
+
+
+
 
 let gameState= "START";
 
@@ -52,6 +60,11 @@ function draw() {
     rect(rivalX + 4, rivalY + 36, carWidth - 8, 12, 3);
     rect(rivalCarX + 4, rivalCarY+ 36, carWidth - 8, 12, 3);
 
+    fill('white');
+    textSize(24);
+    text("Score: " + score, width /5, 32)
+    textAlign(LEFT, BASELINE)
+
 
 
     if (keyIsDown(LEFT_ARROW)) {
@@ -67,14 +80,26 @@ function draw() {
     rivalCarY= rivalCarY+ rivalSpeed;
     rivalY= rivalY + rivalSpeed;
 
+    //Kolla om du passerat rivalen
+    if(rivalCarY > carY + carHeight && !rivalCarPassed){
+      score += 1;
+      rivalCarPassed= true;
+    }
+    if(rivalY > carY + carHeight && !rivalPassed){
+      score += 1;
+      rivalPassed= true;
+    }
+
     if (rivalCarY>height){
-      rivalCarY= -100
+      rivalCarY= -100;
       rivalCarX=random(40,200);
+      rivalCarPassed= false;
 
     }
     if (rivalY>height){
       rivalY= -300;
-      rivalX= random(240,320)
+      rivalX= random(240,320);
+      rivalPassed= false;
     }
 
     if((carX + carWidth > rivalCarX
@@ -96,13 +121,22 @@ function draw() {
 
   } else if(gameState=="GAMEOVER"){
 
+    fill(0,170);
+    rect(0,0, width, height)
     fill(255,0,0);
     textSize(40);
-    text("Game Over!",width/2,height/2);
+    textAlign(CENTER);
+    text("Game Over!",width/2,height/3);
+    fill('white');
+    textSize(24);
+    text("Your Score: " + score, width/2, height/2 + 45);
+    text("Tryck SPACE för att spela igen", width/2, height/2 + 85)
     rivalCarY= -100;
     rivalY=-300;
     rivalCarX=random(40,200);
     rivalX=random(240,320);
+    rivalCarPassed= false;
+    rivalPassed= false;
   }
 
 }
@@ -110,6 +144,8 @@ function draw() {
 function keyPressed(){
   //Starta spelet när man trycker Space
   if (keyCode==32){
+    score= 0;
+    carX= 200;
     gameState="PLAY";
   }
 }

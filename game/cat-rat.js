@@ -45,31 +45,31 @@ function draw() {
       catY=catY+catSpeed;
     }
       
-      let d=dist(catX,catY,mouseX,mouseY);
-      if (d<(catSize/2+mouseSize/2)){
-        gameState="GAMEOVER"
-      } else {
-        catched=false;
-      }
-    
-        fill('orange')
-    triangle(catX-catSize/2,catY-catSize/4,catX,catY-catSize/3,catX-catSize/4,catY-3*catSize/4);
-   triangle(catX+catSize/2,catY-catSize/4,catX,catY-catSize/3,catX+catSize/4,catY-3*catSize/4);
-  fill('pink')
-   triangle(catX-catSize/2.2,catY-catSize/4,catX,catY-catSize/3,catX-catSize/4,catY-30);
-   triangle(catX+catSize/2.2,catY-catSize/4,catX,catY-catSize/3,catX+catSize/4,catY-30);
-  fill('orange')
-    circle(catX,catY,catSize);
-  fill('black')
-    circle(catX-catSize/7,catY-catSize/7,6)  
-  circle(catX+catSize/7,catY-catSize/7,6)  
-   triangle(catX,catY,catX+3,catY+catSize/6,catX-+catSize/9,catY+10);
-      
-      if (catched){
-      fill(220,0,0,210);
-      circle(mouseX,mouseY,mouseSize*3);
+    let d=dist(catX,catY,mouseX,mouseY);
+    if (d<(catSize/2+mouseSize/2)){
+      gameState="GAMEOVER"
+    } else {
+      catched=false;
     }
-      fill('grey');
+    
+    fill('orange')
+    triangle(catX-catSize/2,catY-catSize/4,catX,catY-catSize/3,catX-catSize/4,catY-3*catSize/4);
+    triangle(catX+catSize/2,catY-catSize/4,catX,catY-catSize/3,catX+catSize/4,catY-3*catSize/4);
+    fill('pink')
+    triangle(catX-catSize/2.2,catY-catSize/4,catX,catY-catSize/3,catX-catSize/4,catY-30);
+    triangle(catX+catSize/2.2,catY-catSize/4,catX,catY-catSize/3,catX+catSize/4,catY-30);
+    fill('orange')
+    circle(catX,catY,catSize);
+    fill('black')
+    circle(catX-catSize/7,catY-catSize/7,6)  
+    circle(catX+catSize/7,catY-catSize/7,6)  
+    triangle(catX,catY,catX+3,catY+catSize/6,catX-catSize/9,catY+10);
+        
+    if (catched){
+    fill(220,0,0,210);
+    circle(mouseX,mouseY,mouseSize*3);
+    }
+    fill('grey');
     circle(mouseX,mouseY,mouseSize);
     
    
@@ -77,9 +77,11 @@ function draw() {
     
   } else if (gameState=="GAMEOVER"){
     //Rita upp "GAMEOVER"
-    fill(255,0,0)
-    textSize(40)
-    text("Game Over!",width/2,height/2)
+    fill(255,0,0);
+    textSize(40);
+    text("Game Over!",width/2,height/2);
+    catX = 50;
+    catY = 50;
     
   }
 
