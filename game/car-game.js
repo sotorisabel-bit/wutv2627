@@ -4,18 +4,17 @@ let carWidth = 35;
 let carHeight = 60;
 let carSpeed = 7;
 
-let rivalSpeed= 10;
+let rivalSpeed= 6;
 let rivalCarX;
 let rivalX;
 let rivalCarY=-100;
 let rivalY=-300;
 
+let lineY= -60;
 
 let score= 0;
 let rivalCarPassed= false;
 let rivalPassed= false;
-
-
 
 
 let gameState= "START";
@@ -35,35 +34,65 @@ function draw() {
   rect(0,0,40,height);
   rect(width-40,0,40,height);
 
-  fill('white')
-  rect(width / 2 - 3, 0, 6, height)
+  fill('white');
+  rect(width / 2 - 3, 0, 6, height);
 
   if (gameState=="START"){
-  fill('blue')
-  textSize(50)
-  textAlign(CENTER)
+  fill('blue');
+  textSize(50);
+  textAlign(CENTER);
   text("BIL SPELET",width/2,height/2);
-  textSize(20)
-  text("Tryck SPACE för att starta",width/2,height*2/3)
+  textSize(20);
+  text("Tryck SPACE för att starta",width/2,height*2/3);
   } else
 
   if (gameState=="PLAY"){
 
+    /*lineY += rivalSpeed;
+    if(lineY>=0){
+      line= -40;
+    }
+    fill('white');
+    for (let i = lineY; i < height; i += 40){
+      rect(width/2, i, 10, 20);
+    }*/
+
+    //hjul till bilarna
+    fill('black');
+    rect(carX-4, carY+6, 6, 12 ,3 );
+    rect(carX + carWidth-2, carY+6, 6, 12, 3 );
+    rect(carX-4, carY+carHeight-18, 6, 12, 3);
+    rect(carX + carWidth-2, carY+carHeight-18, 6, 12, 3);
+
+    rect(rivalCarX-4, rivalCarY+6, 6, 12 ,3 );
+    rect(rivalCarX + carWidth-2, rivalCarY+6, 6, 12, 3 );
+    rect(rivalCarX-4, rivalCarY +carHeight-18, 6, 12, 3);
+    rect(rivalCarX + carWidth-2, rivalCarY+carHeight-18, 6, 12, 3);
+
+    rect(rivalX-4, rivalY+6, 6, 12 ,3 );
+    rect(rivalX + carWidth-2, rivalY+6, 6, 12, 3 );
+    rect(rivalX-4, rivalY +carHeight-18, 6, 12, 3);
+    rect(rivalX + carWidth-2, rivalY+carHeight-18, 6, 12, 3);
+
+    //du
     fill('blue');
     rect(carX, carY, carWidth, carHeight, 5);
     fill('lightblue');
     rect(carX + 4, carY + 12, carWidth -8, 12, 3);
+
+    //rival
     fill('red');
     rect(rivalCarX, rivalCarY,carWidth,carHeight,5);
     rect(rivalX, rivalY,carWidth,carHeight,5);
-    fill('lightblue')
+    fill('lightblue');
     rect(rivalX + 4, rivalY + 36, carWidth - 8, 12, 3);
     rect(rivalCarX + 4, rivalCarY+ 36, carWidth - 8, 12, 3);
+   
 
     fill('white');
     textSize(24);
-    text("Score: " + score, width /5, 32)
-    textAlign(LEFT, BASELINE)
+    text("Score: " + score, width /5, 32);
+    textAlign(LEFT, BASELINE);
 
 
 
@@ -122,7 +151,7 @@ function draw() {
   } else if(gameState=="GAMEOVER"){
 
     fill(0,170);
-    rect(0,0, width, height)
+    rect(0,0, width, height);
     fill(255,0,0);
     textSize(40);
     textAlign(CENTER);
@@ -130,7 +159,7 @@ function draw() {
     fill('white');
     textSize(24);
     text("Your Score: " + score, width/2, height/2 + 45);
-    text("Tryck SPACE för att spela igen", width/2, height/2 + 85)
+    text("Tryck SPACE för att spela igen", width/2, height/2 + 85);
     rivalCarY= -100;
     rivalY=-300;
     rivalCarX=random(40,200);
