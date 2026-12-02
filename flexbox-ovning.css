@@ -160,34 +160,56 @@ header a:hover {
 .header-2 {
   display: flex;
   flex-direction: column;
-
+  align-items: center;
+  gap: 15px;
 }
 
 .nav-list-2 {
+  display: flex;
+  list-style: none;
+  gap: 24px;
+  flex-wrap: wrap;
+  justify-content: center;
+  flex-direction: row;
 
 }
 
 
 /* --- ÖVNING 3: Tre-delad Header --- */
 .header-3 {
-
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
 }
 
 .nav-list-3 {
+  display: flex;
+  flex-direction: row;
+  list-style: none;
+  align-items: center;
+  gap: 20px;
 
 }
 
 
 /* --- ÖVNING 4: Sidfot --- */
 .footer-columns {
-
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
 }
 
 .footer-col {
-
+  flex:1;
+  min-width: 180px;
 }
 
 .footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
 
 }
 
