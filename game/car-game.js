@@ -10,11 +10,13 @@ let rivalX;
 let rivalCarY=-100;
 let rivalY=-300;
 
-let lineY= -60;
+//let lineY= -60;
 
 let score= 0;
 let rivalCarPassed= false;
 let rivalPassed= false;
+
+let rivalSpeedLevel= 0
 
 
 let gameState= "START";
@@ -108,6 +110,12 @@ function draw() {
     //Flytta rivalbilen
     rivalCarY= rivalCarY+ rivalSpeed;
     rivalY= rivalY + rivalSpeed;
+
+    //öka hastighet
+    if(score += 4 ){
+      rivalSpeedLevel+=2
+      
+    }
 
     //Kolla om du passerat rivalen
     if(rivalCarY > carY + carHeight && !rivalCarPassed){
