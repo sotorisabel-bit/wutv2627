@@ -178,7 +178,7 @@ header a:hover {
 /* --- ÖVNING 3: Tre-delad Header --- */
 .header-3 {
   display: flex;
-  flex-direction: column;
+  
   justify-content: space-between;
   align-items: center;
   gap: 15px;
