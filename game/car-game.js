@@ -4,13 +4,11 @@ let carWidth = 35;
 let carHeight = 60;
 let carSpeed = 7;
 
-let rivalSpeed= 6;
+let rivalSpeed= 8;
 let rivalCarX;
 let rivalX;
 let rivalCarY=-100;
 let rivalY=-300;
-
-//let lineY= -60;
 
 let score= 0;
 let rivalCarPassed= false;
@@ -49,15 +47,6 @@ function draw() {
   } else
 
   if (gameState=="PLAY"){
-
-    /*lineY += rivalSpeed;
-    if(lineY>=0){
-      line= -40;
-    }
-    fill('white');
-    for (let i = lineY; i < height; i += 40){
-      rect(width/2, i, 10, 20);
-    }*/
 
     //hjul till bilarna
     fill('black');
@@ -112,10 +101,10 @@ function draw() {
     rivalY= rivalY + rivalSpeed;
 
     //öka hastighet
-    if(score += 4 ){
+    /*if(score += 4 ){
       rivalSpeedLevel+=2
       
-    }
+    }*/
 
     //Kolla om du passerat rivalen
     if(rivalCarY > carY + carHeight && !rivalCarPassed){
@@ -149,8 +138,6 @@ function draw() {
     && carX < rivalX + carWidth
     && carY < rivalY + carHeight
     )){
-      /*fill('yellow');
-      text("KROCK!",width/2,height/2);*/
       gameState="GAMEOVER";
     }
 
